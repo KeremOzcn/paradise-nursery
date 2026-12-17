@@ -9,13 +9,15 @@ const cartSlice = createSlice({
         state.items.push({ ...plant, quantity: 1 });
       }
     },
-    increaseQuantity(state, { payload: id }) {
-      const item = state.items.find((entry) => entry.id === id);
-      if (item) item.quantity += 1;
-    },
-    decreaseQuantity(state, { payload: id }) {
-      const item = state.items.find((entry) => entry.id === id);
-      if (item && item.quantity > 1) item.quantity -= 1;
+    updateQuantity(state, { payload: { id, quantity } }) {
+      const index = state.items.findIndex((item) => item.id === id);
+      if (index === -1 || !Number.isSafeInteger(quantity) || quantity < 0) return;
+
+      if (quantity === 0) {
+        state.items.splice(index, 1);
+      } else {
+        state.items[index].quantity = quantity;
+      }
     },
     removeItem(state, { payload: id }) {
       state.items = state.items.filter((item) => item.id !== id);
@@ -23,7 +25,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addItem, increaseQuantity, decreaseQuantity, removeItem } = cartSlice.actions;
+export const { addItem, updateQuantity, removeItem } = cartSlice.actions;
 export const selectCartItems = (state) => state.cart.items;
 export const selectCartCount = (state) =>
   selectCartItems(state).reduce((count, item) => count + item.quantity, 0);

@@ -9,6 +9,18 @@ import aloe from './assets/aloe-vera.webp';
 import haworthia from './assets/zebra-haworthia.webp';
 import lavender from './assets/lavender.webp';
 import rosemary from './assets/rosemary.webp';
+import castIron from './assets/cast-iron-plant.webp';
+import pothos from './assets/golden-pothos.webp';
+import philodendron from './assets/heartleaf-philodendron.webp';
+import evergreen from './assets/chinese-evergreen.webp';
+import jade from './assets/jade-plant.webp';
+import echeveria from './assets/echeveria.webp';
+import moonCactus from './assets/moon-cactus.webp';
+import burrosTail from './assets/burros-tail.webp';
+import spearmint from './assets/spearmint.webp';
+import basil from './assets/sweet-basil.webp';
+import lemonBalm from './assets/lemon-balm.webp';
+import geranium from './assets/scented-geranium.webp';
 
 const categories = [
   {
@@ -16,6 +28,10 @@ const categories = [
     plants: [
       { id: 'snake-plant', name: 'Snake Plant', image: snakePlant, priceCents: 2400, description: 'Upright, striped leaves. Let the soil dry between waterings.' },
       { id: 'zz-plant', name: 'ZZ Plant', image: zzPlant, priceCents: 2800, description: 'Glossy leaves on arching stems. Tolerates a room with less light.' },
+      { id: 'cast-iron-plant', name: 'Cast Iron Plant', image: castIron, priceCents: 2900, description: 'Broad upright leaves for a spot out of direct sun.' },
+      { id: 'golden-pothos', name: 'Golden Pothos', image: pothos, priceCents: 2050, description: 'Trailing vines with gold-flecked leaves. Hang it near a bright window.' },
+      { id: 'heartleaf-philodendron', name: 'Heartleaf Philodendron', image: philodendron, priceCents: 2300, description: 'Heart-shaped leaves cascade over the pot. Water when the surface dries.' },
+      { id: 'chinese-evergreen', name: 'Chinese Evergreen', image: evergreen, priceCents: 2650, description: 'Silver-patterned foliage. Keep it in indirect light away from cold drafts.' },
     ],
   },
   {
@@ -23,6 +39,10 @@ const categories = [
     plants: [
       { id: 'aloe-vera', name: 'Aloe Vera', image: aloe, priceCents: 1800, description: 'A sculptural rosette that likes a bright window and fast-draining soil.' },
       { id: 'zebra-haworthia', name: 'Zebra Haworthia', image: haworthia, priceCents: 1600, description: 'A small succulent with white bands. Give it bright, indirect light.' },
+      { id: 'jade-plant', name: 'Jade Plant', image: jade, priceCents: 2200, description: 'A branching succulent with plump oval leaves that appreciates a bright window.' },
+      { id: 'echeveria', name: 'Echeveria', image: echeveria, priceCents: 1550, description: 'A neat rosette of blue-green leaves. Let its potting mix dry before watering.' },
+      { id: 'moon-cactus', name: 'Moon Cactus', image: moonCactus, priceCents: 1850, description: 'A colorful grafted cactus for bright, filtered light.' },
+      { id: 'burros-tail', name: 'Burro’s Tail', image: burrosTail, priceCents: 2150, description: 'Trailing stems with bead-like leaves. Put it in a bright spot with room to hang.' },
     ],
   },
   {
@@ -30,6 +50,10 @@ const categories = [
     plants: [
       { id: 'lavender', name: 'Lavender', image: lavender, priceCents: 2200, description: 'Fragrant purple flower spikes. Best in a sunny, airy spot.' },
       { id: 'rosemary', name: 'Rosemary', image: rosemary, priceCents: 1950, description: 'An aromatic herb for a sunny kitchen window.' },
+      { id: 'spearmint', name: 'Spearmint', image: spearmint, priceCents: 1350, description: 'Fresh-smelling serrated leaves. Give the soil consistent moisture.' },
+      { id: 'sweet-basil', name: 'Sweet Basil', image: basil, priceCents: 1450, description: 'Soft, fragrant leaves. Place it in a warm, sunny window.' },
+      { id: 'lemon-balm', name: 'Lemon Balm', image: lemonBalm, priceCents: 1500, description: 'Crinkled leaves with a lemon scent. Likes bright light and evenly moist soil.' },
+      { id: 'scented-geranium', name: 'Rose-Scented Geranium', image: geranium, priceCents: 2450, description: 'Rose-scented foliage and small pink flowers. Give it plenty of light.' },
     ],
   },
 ];

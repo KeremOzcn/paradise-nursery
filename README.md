@@ -1,6 +1,6 @@
 # Paradise Nursery
 
-Paradise Nursery is an online houseplant shop built with React, Vite, and Redux Toolkit. Browse six plants across foliage, succulents, and fragrant plants. Add plants to the cart, change quantities, remove plants, and see subtotals and the order total update. Checkout shows a “Coming Soon” message.
+Paradise Nursery is an online houseplant shop built with React, Vite, and Redux Toolkit. Browse eighteen plants across foliage, succulents, and fragrant plants. Add plants to the cart, change quantities, remove plants, and see subtotals and the order total update. Reducing a plant’s quantity to zero removes it from the cart. Checkout shows a “Coming Soon” message.
 
 ## Run locally
 

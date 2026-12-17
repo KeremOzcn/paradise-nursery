@@ -27,8 +27,7 @@ export default function App() {
     <main>
       <section className="landing" aria-labelledby="landing-title">
         <div className="landing-copy">
-          <p className="eyebrow">Indoor plant shop</p>
-          <h1 id="landing-title">Paradise<br />Nursery</h1>
+          <h1 id="landing-title"><span className="welcome-text">Welcome to</span>{' '}Paradise<br />Nursery</h1>
           <p className="landing-description">Find the right plant for the light, space, and time you have.</p>
           <a className="button button-light" href="#plants">Get Started <span aria-hidden="true">→</span></a>
         </div>

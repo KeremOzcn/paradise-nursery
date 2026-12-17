@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
-  decreaseQuantity,
   getSubtotal,
-  increaseQuantity,
   removeItem,
   selectCartItems,
   selectCartTotal,
+  updateQuantity,
 } from './CartSlice.jsx';
 import { formatPrice } from './currency.js';
 
@@ -26,16 +25,16 @@ export default function CartItem() {
           <ul className="cart-items" aria-label="Plants in your cart">
             {items.map((item) => (
               <li className="cart-item" key={item.id}>
-                <img src={item.image} alt={item.name} width="104" height="104" />
+                <img className="cart-item-image" src={item.image} alt={item.name} width="104" height="104" />
                 <div className="cart-item-info">
-                  <h2>{item.name}</h2>
-                  <p>{formatPrice(item.priceCents)} each</p>
+                  <h2 className="cart-item-name">{item.name}</h2>
+                  <p className="cart-item-price">{formatPrice(item.priceCents)} each</p>
                   <button className="remove" type="button" aria-label={`Remove ${item.name}`} onClick={() => dispatch(removeItem(item.id))}>Remove</button>
                 </div>
                 <div className="quantity" aria-label={`Quantity for ${item.name}`} role="group">
-                  <button type="button" disabled={item.quantity === 1} aria-label={`Decrease ${item.name} quantity`} onClick={() => dispatch(decreaseQuantity(item.id))}>−</button>
+                  <button type="button" aria-label={`Decrease ${item.name} quantity`} onClick={() => dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))}>−</button>
                   <span>{item.quantity}</span>
-                  <button type="button" aria-label={`Increase ${item.name} quantity`} onClick={() => dispatch(increaseQuantity(item.id))}>+</button>
+                  <button type="button" aria-label={`Increase ${item.name} quantity`} onClick={() => dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))}>+</button>
                 </div>
                 <p className="line-subtotal"><span>Subtotal</span> <strong>{formatPrice(getSubtotal(item))}</strong></p>
               </li>

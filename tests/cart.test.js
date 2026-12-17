@@ -17,14 +17,13 @@ const hook = registerHooks({
 
 const {
   addItem,
-  decreaseQuantity,
   default: cartReducer,
   getSubtotal,
-  increaseQuantity,
   removeItem,
   selectCartCount,
   selectCartItems,
   selectCartTotal,
+  updateQuantity,
 } = await import(sliceUrl.href);
 hook.deregister();
 
@@ -39,31 +38,34 @@ test('quantity changes update line subtotals, total quantity, and order total', 
   const store = makeStore();
   store.dispatch(addItem(snake));
   store.dispatch(addItem(rosemary));
-  store.dispatch(increaseQuantity(rosemary.id));
+  store.dispatch(updateQuantity({ id: rosemary.id, quantity: 2 }));
 
   const cart = store.getState();
   assert.equal(selectCartCount(cart), 3);
   assert.deepEqual(selectCartItems(cart).map(getSubtotal), [2400, 3900]);
   assert.equal(selectCartTotal(cart), 6300);
 
-  store.dispatch(decreaseQuantity(rosemary.id));
+  store.dispatch(updateQuantity({ id: rosemary.id, quantity: 1 }));
   assert.equal(selectCartCount(store.getState()), 2);
   assert.equal(selectCartTotal(store.getState()), 4350);
 });
 
-test('adding an existing plant keeps its current quantity, and decrement stops at one', () => {
+test('adding an existing plant keeps its quantity and reducing it to zero removes it', () => {
   const store = makeStore();
   store.dispatch(addItem(snake));
   store.dispatch(addItem(snake));
-  store.dispatch(decreaseQuantity(snake.id));
   assert.equal(selectCartCount(store.getState()), 1);
-  assert.equal(selectCartTotal(store.getState()), 2400);
+
+  store.dispatch(updateQuantity({ id: snake.id, quantity: 0 }));
+  assert.deepEqual(selectCartItems(store.getState()), []);
+  assert.equal(selectCartCount(store.getState()), 0);
+  assert.equal(selectCartTotal(store.getState()), 0);
 });
 
 test('removing a plant clears all of its units and allows the plant to be added again', () => {
   const store = makeStore();
   store.dispatch(addItem(snake));
-  store.dispatch(increaseQuantity(snake.id));
+  store.dispatch(updateQuantity({ id: snake.id, quantity: 2 }));
   store.dispatch(removeItem(snake.id));
 
   assert.deepEqual(selectCartItems(store.getState()), []);
